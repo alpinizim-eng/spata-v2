@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+        :root { --main-color: #ffffff; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #000;
+            background-image: url('https://imgur.com/QFehxng.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh; width: 100vw;
+            display: flex; justify-content: center; align-items: center;
+            color: white; overflow: hidden;
+        }
+
+        /* LOADER */
+        #loader { 
+            position: fixed; width: 100%; height: 100%; 
+            background: #000; z-index: 9999; 
+            display: flex; justify-content: center; align-items: center; 
+            transition: 0.8s ease-in-out; 
+        }
+
+        .loader-text {
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 12px;
+            font-size: 3rem;
+            font-weight: bold;
+            animation: pulse 1.5s infinite alternate;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.3; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* PARÇACIKLAR */
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .particle { position: absolute; background: rgba(255, 255, 255, 0.6); border-radius: 50%; opacity: 0; animation: fall linear infinite; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4); }
+        @keyframes fall {
+            0% { transform: translateY(-10vh); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(110vh); opacity: 0; }
+        }
+
+        /* MOUSE GLOW */
+        .cursor-glow { position: fixed; width: 450px; height: 450px; background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); z-index: 1; }
+        .cursor-dot { position: fixed; width: 8px; height: 8px; background: #fff; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); z-index: 10000; box-shadow: 0 0 15px #fff; }
+
+        .bg-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: -1; }
+
+        /* KART TASARIMI */
+        .profile-card {
+            width: 440px;
+            background: rgba(15, 15, 15, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--main-color);
+            border-radius: 32px;
+            padding: 45px 35px 65px 35px;
+            text-align: center;
+            position: relative; z-index: 10;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .avatar { width: 125px; height: 125px; border-radius: 50%; border: 3px solid var(--main-color); padding: 5px; margin-bottom: 25px; }
+        .username { font-size: 42px; font-weight: 800; margin-bottom: 5px; text-shadow: 0 0 15px var(--main-color); }
+        .bio { font-size: 15px; color: rgba(255, 255, 255, 0.8); margin-bottom: 30px; font-family: 'JetBrains Mono', monospace; }
+
+        .social-icons { display: flex; justify-content: center; align-items: center; gap: 25px; margin-bottom: 35px; }
+        .social-icons i, .roblox-img { font-size: 26px; color: rgba(255, 255, 255, 0.7); transition: 0.3s; }
+        .roblox-img { width: 26px; height: 26px; filter: brightness(0) invert(1); opacity: 0.7; }
+        .social-icons a:hover i, .social-icons a:hover .roblox-img { color: #fff; opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 8px #fff); }
+
+        .link-item {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px; border-radius: 16px; text-decoration: none; color: white;
+            font-size: 13px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;
+            transition: 0.3s; font-family: 'JetBrains Mono', monospace;
+        }
+        .link-item:hover { border-color: var(--main-color); transform: translateX(5px); background: rgba(255,255,255,0.1); }
+
+        .music-player { position: fixed; bottom: 30px; right: 30px; background: rgba(10, 10, 10, 0.8); border: 1px solid var(--main-color); padding: 10px 20px; border-radius: 50px; display: flex; align-items: center; gap: 12px; z-index: 1000; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <h2 class="loader-text">SPÂRTA</h2>
+    </div>
+    
+    <div class="cursor-glow" id="glow"></div>
+    <div class="cursor-dot" id="dot"></div>
+    <div class="particles" id="particles-container"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="profile-card">
+        <img src="https://imgur.com/Op5CVH6.png" alt="Spârta" class="avatar">
+        <h1 class="username">Spârta</h1>
+
+        <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; font-size: 20px;">
+            <i class="fa-solid fa-gem"></i>
+            <i class="fa-solid fa-shield-halved"></i>
+            <i class="fa-solid fa-crown"></i>
+        </div>
+
+        <p class="bio">Evil Spirit Of Darkness | Aydınlatma Çağı</p>
+
+        <div class="social-icons">
+            <a href="https://www.roblox.com/tr/users/3851355569/profile" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Roblox_player_icon_black.svg" class="roblox-img"></a>
+            <a href="https://discord.gg/bloxtr" target="_blank"><i class="fa-brands fa-discord"></i></a>
+            <a href="https://www.tiktok.com/@spartabloxfruits?lang=tr-TR" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://www.youtube.com/@spartabloxresmi" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+
+        <div class="links-container">
+            <a href="#" class="link-item">Future Projects (not yet added) <i class="fa-solid fa-lock"></i></a>
+            <a href="#" class="link-item">Future Projects (not yet added) <i class="fa-solid fa-lock"></i></a>
+            <a href="https://discord.gg/bloxtr" target="_blank" class="link-item">My Discord Server <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+    </div>
+
+    <div class="music-player" onclick="toggleMusic()">
+        <i id="music-icon" class="fa-solid fa-play"></i>
+        <span style="font-size: 10px; font-family: 'JetBrains Mono';">SYSTEM AUDIO</span>
+        <audio id="bg-music" loop><source src="https://files.catbox.moe/rxyv1h.mp4" type="audio/mp4"></audio>
+    </div>
+
+    <script>
+        // --- SEKME BAŞLIĞI EFEKTİ (TYPEWRITER) ---
+        const titleText = "Spârta | VIP Profile";
+        let titleIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 150;
+
+        function animateTitle() {
+            const currentText = isDeleting 
+                ? titleText.substring(0, titleIndex--) 
+                : titleText.substring(0, titleIndex++);
+
+            document.title = currentText + (isDeleting ? "" : "_");
+
+            if (!isDeleting && titleIndex > titleText.length) {
+                isDeleting = true;
+                setTimeout(animateTitle, 2000); // Sonda bekleme süresi
+            } else if (isDeleting && titleIndex < 0) {
+                isDeleting = false;
+                titleIndex = 0;
+                setTimeout(animateTitle, 500); // Başta bekleme süresi
+            } else {
+                setTimeout(animateTitle, isDeleting ? 80 : 150);
+            }
+        }
+        animateTitle();
+
+        // --- MOUSE TAKİP ---
+        const glow = document.getElementById('glow');
+        const dot = document.getElementById('dot');
+
+        document.addEventListener('mousemove', (e) => {
+            dot.style.left = glow.style.left = e.clientX + 'px';
+            dot.style.top = glow.style.top = e.clientY + 'px';
+        });
+
+        // --- PARÇACIKLAR ---
+        function createParticle() {
+            const container = document.getElementById('particles-container');
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.width = p.style.height = Math.random() * 4 + 2 + 'px';
+            p.style.animationDuration = Math.random() * 8 + 4 + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(p);
+        }
+        for (let j = 0; j < 60; j++) createParticle();
+
+        // --- LOADER ---
+        window.onload = () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 800);
+            }, 2500);
+        };
+
+        // --- MÜZİK KONTROL ---
+        let music = document.getElementById("bg-music");
+        let icon = document.getElementById("music-icon");
+        function toggleMusic() {
+            if (music.paused) { music.play(); icon.classList.replace("fa-play", "fa-pause"); }
+            else { music.pause(); icon.classList.replace("fa-pause", "fa-play"); }
+        }
+    </script>
+</body>
+</html>
